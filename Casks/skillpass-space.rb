@@ -17,9 +17,9 @@ cask "skillpass-space" do
   app "SkillPass Space.app"
 
   postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/SkillPass Space.app"],
-                   sudo: false
+    run "/usr/bin/xattr",
+        args:         ["-cr", "{{appdir}}/SkillPass Space.app"],
+        must_succeed: false
   end
 
   uninstall quit:      "space.skillpass.desktop",
