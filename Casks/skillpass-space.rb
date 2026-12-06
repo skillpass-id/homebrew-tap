@@ -4,8 +4,7 @@ cask "skillpass-space" do
   version :latest
   sha256 :no_check
 
-  url "https://github.com/skillpass-id/skillpass/releases/latest/download/SkillPass-Space-macOS-#{arch}.dmg",
-      verified: "github.com/skillpass-id/skillpass/"
+  url "https://github.com/skillpass-id/skillpass/releases/latest/download/SkillPass-Space-macOS-#{arch}.dmg"
   name "SkillPass Space"
   desc "Universal file manager, encrypted P2P sync, EditPass IDE, ProjectPass & Vault"
   homepage "https://skillpass.space/"
@@ -17,7 +16,7 @@ cask "skillpass-space" do
 
   app "SkillPass Space.app"
 
-  postflight do
+  postflight_steps do
     system_command "/usr/bin/xattr",
                    args: ["-cr", "#{appdir}/SkillPass Space.app"],
                    sudo: false
